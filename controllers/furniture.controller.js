@@ -6,7 +6,30 @@ const get_furniture = async (req, res) => {
             const database = get_database();
             const furniture_collection = database.collection("furniture");
 
-            const result = await furniture_collection.find().toArray();
+            // get query parameter
+            const { category, search } = req.query;
+
+            // build mongodb query
+            const query = {};
+
+            // category query
+            if (category) {
+                  query.category = {
+                        $regex: category,
+                        $options: "i",
+                  };
+            }
+
+            // search query
+            if (search) {
+                  query.$or = [
+                        {
+                              name: { $regex: search, $options: "i" },
+                        },
+                  ];
+            }
+
+            const result = await furniture_collection.find(query).toArray();
             res.send(result);
       } catch (error) {
             res.status(500).send({
