@@ -6,7 +6,18 @@ const get_phones = async (req, res) => {
             const database = get_database();
             const phones_collection = database.collection("smartphones");
 
-            const result = await phones_collection.find().toArray();
+            // get query parameters
+            const { search } = req.query;
+
+            // build mongodb query
+            const query = {};
+
+            // search query
+            if (search) {
+                  query.$or = [{ name: { $regex: search, $options: "i" } }];
+            }
+
+            const result = await phones_collection.find(query).toArray();
             res.send(result);
       } catch (error) {
             res.status(500).send({
