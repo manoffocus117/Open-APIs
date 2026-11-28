@@ -193,13 +193,7 @@ GET /api/v1/foods?search=chicken&category=pizza
 GET /api/v1/laptops?search=dell
 ```
 
-**6. Filter smartphones by category**
-
-```http
-GET /api/v1/smartphones?category=android
-```
-
-**7. Search furniture**
+**6. Search furniture**
 
 ```http
 GET /api/v1/furniture?search=chair
@@ -233,6 +227,8 @@ const fetchFoods = async () => {
 
 fetchFoods();
 ```
+
+**Note:** Smartphones API doesn't support `category` parameter.
 
 ## 💡 Use Cases
 
